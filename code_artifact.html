@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭкспрессКурьер — Работа курьером со свободным графиком</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">Экспресс<span class="text-emerald-600">Курьер</span></span>
+                </a>
+
+                <!-- Навигация (Десктоп) -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#benefits" class="hover:text-emerald-600 transition-colors">Преимущества</a>
+                    <a href="#cities" class="hover:text-emerald-600 transition-colors">Города</a>
+                    <a href="#steps" class="hover:text-emerald-600 transition-colors">Как начать</a>
+                    <a href="#faq" class="hover:text-emerald-600 transition-colors">Частые вопросы</a>
+                    <a href="#apply" class="hover:text-emerald-600 transition-colors">Анкета</a>
+                </nav>
+
+                <!-- Кнопки действий -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Кнопка Кабинета HR со счётчиком -->
+                    <button id="openHrBtn" type="button" class="relative inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition-all shadow-sm active:scale-95">
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Кабинет HR</span>
+                        <span class="sm:hidden">HR</span>
+                        <span id="hrBadgeCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-amber-500 text-white shadow-sm">0</span>
+                    </button>
+
+                    <!-- Кнопка Стать курьером -->
+                    <a href="#apply" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-md shadow-emerald-600/20 transition-all active:scale-95">
+                        Оставить заявку
+                    </a>
+
+                    <!-- Кнопка мобильного меню -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+            <a href="#benefits" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Преимущества</a>
+            <a href="#cities" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Города</a>
+            <a href="#steps" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Как начать</a>
+            <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Частые вопросы</a>
+            <a href="#apply" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Анкета</a>
+            <div class="pt-2">
+                <a href="#apply" class="mobile-nav-link block w-full text-center px-4 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-md">Оставить заявку</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== ГЛАВНЫЙ ЭКРАН (HERO) ==================== -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-slate-50 pt-12 pb-16 sm:pt-20 sm:pb-24">
+            <!-- Декоративные фоновые элементы -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-200/30 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-amber-200/30 blur-3xl"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Левая колонка: текст и кнопки -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 text-emerald-800 text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Набор открыт в 22 городах
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                            Работа курьером с <span class="text-emerald-600">гибким графиком</span> в 22 городах
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Удобный район рядом с домом, быстрый старт без опыта и полная свобода в планировании слотов. Легко совмещать с учёбой или основной работой — пешком, на велосипеде, электровелосипеде или авто.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                            <a href="#apply" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5 active:scale-95">
+                                Оставить заявку
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                </svg>
+                            </a>
+                            <a href="#cities" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-base border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5 active:scale-95">
+                                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Выбрать город
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: карточка с ключевыми условиями -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-100 space-y-4">
+                            <div class="border-b border-slate-100 pb-4">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Ключевые условия</p>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Комфортный формат работы</h2>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+                                <!-- Условие 1 -->
+                                <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                                    <div class="w-11 h-11 shrink-0 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm sm:text-base">Свободный график</p>
+                                        <p class="text-xs text-slate-600">Выбирайте удобные дни и длительность слотов</p>
+                                    </div>
+                                </div>
+
+                                <!-- Условие 2 -->
+                                <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-amber-50/70 border border-amber-100">
+                                    <div class="w-11 h-11 shrink-0 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-sm shadow-sm">1 д.</div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm sm:text-base">Старт за 1 день</p>
+                                        <p class="text-xs text-slate-600">Быстрое онлайн-оформление и выход на линию</p>
+                                    </div>
+                                </div>
+
+                                <!-- Условие 3 -->
+                                <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
+                                    <div class="w-11 h-11 shrink-0 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-sm">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm sm:text-base">Опыт не нужен</p>
+                                        <p class="text-xs text-slate-600">Короткий инструктаж и поддержка 24/7</p>
+                                    </div>
+                                </div>
+
+                                <!-- Условие 4 -->
+                                <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-100/80 border border-slate-200/70">
+                                    <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-800 text-white flex items-center justify-center shadow-sm">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm sm:text-base">Любой транспорт</p>
+                                        <p class="text-xs text-slate-600">Пешком, велосипед, электровелосипед или авто</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ПРЕИМУЩЕСТВА РАБОТЫ ==================== -->
+        <section id="benefits" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Почему мы</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Преимущества работы</h2>
+                    <p class="text-slate-600 mt-3">Мы продумали всё, чтобы доставка была удобной, понятной и комфортной каждый день.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Карточка 1 -->
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Свободный график</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Планируйте расписание самостоятельно: выходите утром, днём, вечером или по выходным. Удобно совмещать с учёбой или основной работой.</p>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Район рядом с домом</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Выбирайте удобную зону доставки в своём городе — не придётся тратить лишнее время на дорогу через весь город.</p>
+                    </div>
+
+                    <!-- Карточка 3 -->
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Без опыта работы</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Опыт доставки не требуется. Перед первым выходом вы пройдёте короткий и понятный онлайн-инструктаж.</p>
+                    </div>
+
+                    <!-- Карточка 4 -->
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Круглосуточная поддержка</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Служба поддержки на связи 24/7 прямо в приложении — оперативно поможет решить любой вопрос на маршруте.</p>
+                    </div>
+
+                    <!-- Карточка 5 -->
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Удобное приложение</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Пошаговые подсказки, встроенный навигатор и простое управление слотами в одном мобильном приложении.</p>
+                    </div>
+
+                    <!-- Карточка 6 -->
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Выдача экипировки</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Предоставляем удобную термосумку и сезонную экипировку в центре выдачи вашего города перед первым выходом.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ГОРОДА ПРИСУТСТВИЯ (22 ГОРОДА) ==================== -->
+        <section id="cities" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">География набора</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Города присутствия</h2>
+                    <p class="text-slate-600 mt-3">Нажмите на свой город — он автоматически подставится в анкету кандидата.</p>
+                </div>
+
+                <!-- Поиск по городам -->
+                <div class="max-w-md mx-auto mb-8">
+                    <div class="relative">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="citySearchInput" type="text" placeholder="Быстрый поиск города..."
+                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-slate-800 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all">
+                    </div>
+                </div>
+
+                <!-- Сетка чипсов городов -->
+                <div id="citiesChipsContainer" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-5xl mx-auto">
+                    <!-- Рендерится через JS -->
+                </div>
+                <p id="citiesEmptyState" class="hidden text-center text-slate-500 text-sm mt-6">Город не найден в списке доступных.</p>
+            </div>
+        </section>
+
+        <!-- ==================== КАК НАЧАТЬ ЗА 3 ШАГА ==================== -->
+        <section id="steps" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Быстрый старт</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Как начать за 3 шага</h2>
+                    <p class="text-slate-600 mt-3">От отправки анкеты до первого слота — всего один день.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Шаг 1 -->
+                    <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/80 text-center md:text-left">
+                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-600 text-white font-extrabold text-xl shadow-lg shadow-emerald-600/20 mb-5">1</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Заполните анкету</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Выберите свой город, укажите контакты и удобный способ передвижения в форме ниже.</p>
+                    </div>
+
+                    <!-- Шаг 2 -->
+                    <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/80 text-center md:text-left">
+                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-500 text-white font-extrabold text-xl shadow-lg shadow-amber-500/20 mb-5">2</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Пройдите короткий инструктаж</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Ознакомьтесь с правилами работы приложения онлайн. Менеджер свяжется с вами и активирует профиль.</p>
+                    </div>
+
+                    <!-- Шаг 3 -->
+                    <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/80 text-center md:text-left">
+                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-900 text-white font-extrabold text-xl shadow-lg shadow-slate-900/20 mb-5">3</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Получите экипировку и выходите на слоты</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Заберите термосумку в центре выдачи своего города, выберите удобный район и приступайте к заказам.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ЧАСТЫЕ ВОПРОСЫ (FAQ) ==================== -->
+        <section id="faq" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Ответы на вопросы</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Частые вопросы</h2>
+                </div>
+
+                <div class="space-y-3.5" id="faqList">
+                    <!-- Вопрос 1 -->
+                    <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-slate-900 hover:bg-slate-50/80 transition-colors">
+                            <span>Нужен ли опыт работы курьером?</span>
+                            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Нет, опыт не требуется. Перед первым выходом вы пройдёте короткий онлайн-инструктаж, а в приложении всегда есть пошаговые подсказки и встроенный навигатор.
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 2 -->
+                    <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-slate-900 hover:bg-slate-50/80 transition-colors">
+                            <span>Можно ли совмещать с учёбой или основной работой?</span>
+                            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Да, график полностью гибкий. Вы сами выбираете удобные слоты утром, днём, вечером или по выходным и легко подстраиваете их под своё расписание.
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 3 -->
+                    <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-slate-900 hover:bg-slate-50/80 transition-colors">
+                            <span>Какие документы понадобятся для оформления?</span>
+                            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Понадобится паспорт и смартфон для установки рабочего приложения. Если планируете доставлять заказы на автомобиле, также потребуются водительские права категории B.
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 4 -->
+                    <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-slate-900 hover:bg-slate-50/80 transition-colors">
+                            <span>Какой способ передвижения можно выбрать?</span>
+                            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Доступны четыре формата: пеший курьер, велосипед, электровелосипед или личный автомобиль. Вы можете выбрать тот вариант, который удобнее именно вам.
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 5 -->
+                    <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-slate-900 hover:bg-slate-50/80 transition-colors">
+                            <span>Как получить термосумку и экипировку?</span>
+                            <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            После прохождения инструктажа менеджер подскажет адрес ближайшего центра выдачи в вашем городе, где вы сможете забрать термосумку и сезонную форму.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ФОРМА ОТКЛИКА (АНКЕТА КУРЬЕРА) ==================== -->
+        <section id="apply" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl text-white">
+                    <div class="text-center mb-8">
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">Анкета курьера</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">Оставьте заявку прямо сейчас</h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2">Заполните короткую форму — отклик сразу отобразится в Кабинете HR.</p>
+                    </div>
+
+                    <form id="candidateForm" class="space-y-5" novalidate>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Имя и фамилия -->
+                            <div>
+                                <label for="candName" class="block text-sm font-semibold text-slate-200 mb-1.5">Имя и фамилия *</label>
+                                <input type="text" id="candName" name="name" placeholder="Например, Алексей Смирнов" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all">
+                            </div>
+
+                            <!-- Телефон -->
+                            <div>
+                                <label for="candPhone" class="block text-sm font-semibold text-slate-200 mb-1.5">Телефон *</label>
+                                <input type="tel" id="candPhone" name="phone" placeholder="+7 (999) 123-45-67" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Город (строго 22 города) -->
+                            <div>
+                                <label for="candCity" class="block text-sm font-semibold text-slate-200 mb-1.5">Город *</label>
+                                <select id="candCity" name="city" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all">
+                                    <option value="" disabled selected>Выберите город</option>
+                                    <!-- Опции заполняются из массива 22 городов через JS -->
+                                </select>
+                            </div>
+
+                            <!-- Способ передвижения -->
+                            <div>
+                                <label for="candTransport" class="block text-sm font-semibold text-slate-200 mb-1.5">Способ передвижения *</label>
+                                <select id="candTransport" name="transport" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all">
+                                    <option value="Пеший">Пеший</option>
+                                    <option value="Велосипед" selected>Велосипед</option>
+                                    <option value="Электровелосипед">Электровелосипед</option>
+                                    <option value="Авто">Авто</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Комментарий / удобное время -->
+                        <div>
+                            <label for="candComment" class="block text-sm font-semibold text-slate-200 mb-1.5">Комментарий / удобное время для связи</label>
+                            <textarea id="candComment" name="comment" rows="2" placeholder="Например: удобно после 16:00, желаемый район..."
+                                class="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Чекбокс согласия -->
+                        <div class="flex items-start gap-3 pt-1">
+                            <input type="checkbox" id="candConsent" name="consent" required
+                                class="mt-1 w-5 h-5 rounded border-slate-600 bg-slate-800 text-emerald-500 focus:ring-emerald-500 cursor-pointer">
+                            <label for="candConsent" class="text-sm text-slate-300 cursor-pointer select-none">
+                                Подтверждаю, что мне исполнилось 18 лет, и даю согласие на обработку персональных данных.
+                            </label>
+                        </div>
+
+                        <!-- Сообщение об ошибке валидации -->
+                        <div id="formError" class="hidden p-3.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-sm font-medium"></div>
+
+                        <!-- Кнопка отправки -->
+                        <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base shadow-lg shadow-emerald-500/25 transition-all active:scale-95">
+                            Отправить анкету
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-white">Экспресс<span class="text-emerald-500">Курьер</span></span>
+                <span>© 2026 Все права защищены</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6">
+                <a href="#benefits" class="hover:text-white transition-colors">Преимущества</a>
+                <a href="#cities" class="hover:text-white transition-colors">Города</a>
+                <a href="#steps" class="hover:text-white transition-colors">Как начать</a>
+                <a href="#faq" class="hover:text-white transition-colors">Вопросы</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: КАБИНЕТ HR ==================== -->
+    <div id="hrModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="hr-modal-title" role="dialog" aria-modal="true">
+        <!-- Затемнение фона -->
+        <div id="hrModalBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
+            <div class="relative w-full max-w-5xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <!-- Шапка модального окна -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-5 bg-slate-900 text-white">
+                    <div>
+                        <h3 id="hr-modal-title" class="text-xl font-extrabold flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            Кабинет HR — База кандидатов
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Фильтруйте отклики по городу и транспорту, управляйте статусами кандидатов</p>
+                    </div>
+                    <button id="closeHrBtn" type="button" class="self-end sm:self-auto p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors" aria-label="Закрыть">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Панель фильтров (Город + Транспорт) -->
+                <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 space-y-3">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <!-- Фильтр по городу -->
+                        <div class="flex items-center gap-2.5">
+                            <label for="hrCityFilter" class="text-xs sm:text-sm font-semibold text-slate-600 shrink-0">Город:</label>
+                            <select id="hrCityFilter" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="Все">Все города (22)</option>
+                                <!-- Заполняется из списка 22 городов -->
+                            </select>
+                        </div>
+
+                        <div class="text-xs sm:text-sm text-slate-500 font-medium">
+                            Показано заявок: <span id="hrFilteredCount" class="font-bold text-slate-900">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Фильтр по транспорту -->
+                    <div class="flex flex-wrap items-center gap-2" id="hrTransportFilterGroup">
+                        <button type="button" data-filter="Все" class="hr-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition-colors">Все</button>
+                        <button type="button" data-filter="Пеший" class="hr-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Пеший</button>
+                        <button type="button" data-filter="Велосипед" class="hr-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Велосипед</button>
+                        <button type="button" data-filter="Электровелосипед" class="hr-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Электровелосипед</button>
+                        <button type="button" data-filter="Авто" class="hr-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Авто</button>
+                    </div>
+                </div>
+
+                <!-- Список кандидатов -->
+                <div class="p-6 max-h-[60vh] overflow-y-auto">
+                    <div id="hrCandidatesList" class="space-y-3.5">
+                        <!-- Карточки кандидатов рендерятся через JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 text-white shadow-xl border border-slate-700 max-w-sm">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </span>
+            <p id="toastMessage" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- ==================== ЛОГИКА ПРИЛОЖЕНИЯ (JAVASCRIPT) ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ---------------------------------------------------------
+            // 1. СТРОГИЙ СПИСОК 22 ГОРОДОВ ПРИСУТСТВИЯ
+            // ---------------------------------------------------------
+            const ALLOWED_CITIES = [
+                'Альметьевск',
+                'Владимир',
+                'Ижевск',
+                'Йошкар-Ола',
+                'Казань',
+                'Киров',
+                'Нижний Новгород',
+                'Нижнекамск',
+                'Нефтекамск',
+                'Набережные Челны',
+                'Новочебоксарск',
+                'Оренбург',
+                'Пенза',
+                'Пермь',
+                'Салават',
+                'Самара',
+                'Саранск',
+                'Стерлитамак',
+                'Тольятти',
+                'Ульяновск',
+                'Уфа',
+                'Чебоксары'
+            ];
+
+            // Новый ключ хранилища для чистой базы строго по 22 городам
+            const STORAGE_KEY = 'express_courier_candidates_v2';
+
+            // 4 предзаполненных примера из разрешённых городов
+            const defaultCandidates = [
+                {
+                    id: 'cand-1',
+                    name: 'Тимур Хасанов',
+                    phone: '+7 (917) 482-19-30',
+                    city: 'Казань',
+                    transport: 'Электровелосипед',
+                    comment: 'Удобно выходить на слоты в вечернее время и по выходным.',
+                    status: 'В работе',
+                    createdAt: 'Сегодня, 10:15'
+                },
+                {
+                    id: 'cand-2',
+                    name: 'Анна Соколова',
+                    phone: '+7 (927) 705-44-12',
+                    city: 'Самара',
+                    transport: 'Пеший',
+                    comment: 'Студентка, ищу гибкий график рядом с домом.',
+                    status: 'Новая',
+                    createdAt: 'Сегодня, 09:40'
+                },
+                {
+                    id: 'cand-3',
+                    name: 'Дмитрий Волков',
+                    phone: '+7 (910) 311-88-90',
+                    city: 'Нижний Новгород',
+                    transport: 'Авто',
+                    comment: 'Готов приступить к инструктажу завтра после 14:00.',
+                    status: 'Приглашён',
+                    createdAt: 'Вчера, 18:20'
+                },
+                {
+                    id: 'cand-4',
+                    name: 'Артур Галимов',
+                    phone: '+7 (919) 620-01-55',
+                    city: 'Уфа',
+                    transport: 'Велосипед',
+                    comment: 'Интересуют утренние слоты в центре города.',
+                    status: 'Новая',
+                    createdAt: 'Вчера, 14:05'
+                }
+            ];
+
+            let candidates = [];
+            let currentTransportFilter = 'Все';
+            let currentCityFilter = 'Все';
+
+            // Загрузка кандидатов из localStorage с проверкой разрешённых городов
+            function loadCandidates() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        candidates = parsed.filter(c => ALLOWED_CITIES.includes(c.city));
+                    } else {
+                        candidates = [...defaultCandidates];
+                        saveCandidates();
+                    }
+                } catch (e) {
+                    candidates = [...defaultCandidates];
+                }
+            }
+
+            function saveCandidates() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(candidates));
+                } catch (e) {
+                    // Игнорируем ошибки квоты localStorage
+                }
+            }
+
+            // ---------------------------------------------------------
+            // 2. УВЕДОМЛЕНИЯ (TOAST)
+            // ---------------------------------------------------------
+            let toastTimer = null;
+            const toastEl = document.getElementById('toast');
+            const toastMsgEl = document.getElementById('toastMessage');
+
+            function showToast(message) {
+                toastMsgEl.textContent = message;
+                toastEl.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                }, 3500);
+            }
+
+            // ---------------------------------------------------------
+            // 3. МОБИЛЬНОЕ МЕНЮ
+            // ---------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 4. ЗАПОЛНЕНИЕ СПИСКОВ ГОРОДОВ (ЧИПСЫ, АНКЕТА, ФИЛЬТР HR)
+            // ---------------------------------------------------------
+            const candCitySelect = document.getElementById('candCity');
+            const hrCityFilterSelect = document.getElementById('hrCityFilter');
+            const citiesChipsContainer = document.getElementById('citiesChipsContainer');
+            const citySearchInput = document.getElementById('citySearchInput');
+            const citiesEmptyState = document.getElementById('citiesEmptyState');
+
+            function populateCitySelects() {
+                ALLOWED_CITIES.forEach(city => {
+                    const optForm = document.createElement('option');
+                    optForm.value = city;
+                    optForm.textContent = city;
+                    candCitySelect.appendChild(optForm);
+
+                    const optHr = document.createElement('option');
+                    optHr.value = city;
+                    optHr.textContent = city;
+                    hrCityFilterSelect.appendChild(optHr);
+                });
+            }
+
+            function renderCityChips(query = '') {
+                const normalized = query.trim().toLowerCase();
+                const filtered = ALLOWED_CITIES.filter(city =>
+                    city.toLowerCase().includes(normalized)
+                );
+
+                if (filtered.length === 0) {
+                    citiesChipsContainer.innerHTML = '';
+                    citiesEmptyState.classList.remove('hidden');
+                    return;
+                }
+
+                citiesEmptyState.classList.add('hidden');
+                citiesChipsContainer.innerHTML = filtered.map(city => `
+                    <button type="button" data-city="${city}" class="city-chip inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 hover:border-emerald-600 text-sm font-semibold shadow-sm transition-all active:scale-95">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        ${city}
+                    </button>
+                `).join('');
+
+                // Клик по чипсу: выбираем город в анкете и плавно переходим к форме
+                citiesChipsContainer.querySelectorAll('.city-chip').forEach(chip => {
+                    chip.addEventListener('click', () => {
+                        const selectedCity = chip.dataset.city;
+                        candCitySelect.value = selectedCity;
+                        document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+                        showToast(`Выбран город: ${selectedCity}`);
+                    });
+                });
+            }
+
+            citySearchInput.addEventListener('input', (e) => {
+                renderCityChips(e.target.value);
+            });
+
+            // ---------------------------------------------------------
+            // 5. АККОРДЕОН ЧАСТЫХ ВОПРОСОВ (FAQ)
+            // ---------------------------------------------------------
+            document.querySelectorAll('.faq-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const item = trigger.closest('.faq-item');
+                    const content = item.querySelector('.faq-content');
+                    const icon = item.querySelector('.faq-icon');
+                    const isOpen = !content.classList.contains('hidden');
+
+                    document.querySelectorAll('.faq-item').forEach(other => {
+                        other.querySelector('.faq-content').classList.add('hidden');
+                        other.querySelector('.faq-icon').classList.remove('rotate-180');
+                    });
+
+                    if (!isOpen) {
+                        content.classList.remove('hidden');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 6. ФОРМА ОТКЛИКА КАНДИДАТА
+            // ---------------------------------------------------------
+            const candidateForm = document.getElementById('candidateForm');
+            const formError = document.getElementById('formError');
+
+            candidateForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formError.classList.add('hidden');
+
+                const name = document.getElementById('candName').value.trim();
+                const phone = document.getElementById('candPhone').value.trim();
+                const city = candCitySelect.value;
+                const transport = document.getElementById('candTransport').value;
+                const comment = document.getElementById('candComment').value.trim();
+                const consent = document.getElementById('candConsent').checked;
+
+                if (name.length < 2) {
+                    showFormError('Пожалуйста, укажите имя и фамилию.');
+                    return;
+                }
+                if (phone.replace(/\D/g, '').length < 7) {
+                    showFormError('Пожалуйста, введите корректный номер телефона.');
+                    return;
+                }
+                if (!ALLOWED_CITIES.includes(city)) {
+                    showFormError('Пожалуйста, выберите город из списка.');
+                    return;
+                }
+                if (!consent) {
+                    showFormError('Необходимо подтвердить возраст (18+) и согласие на обработку данных.');
+                    return;
+                }
+
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+                const newCandidate = {
+                    id: 'cand-' + Date.now(),
+                    name,
+                    phone,
+                    city,
+                    transport,
+                    comment: comment || 'Без комментария',
+                    status: 'Новая',
+                    createdAt: `Сегодня, ${timeStr}`
+                };
+
+                candidates.unshift(newCandidate);
+                saveCandidates();
+                updateHrBadge();
+                renderHrList();
+
+                candidateForm.reset();
+                candCitySelect.value = '';
+                showToast('Анкета успешно отправлена и добавлена в Кабинет HR.');
+            });
+
+            function showFormError(msg) {
+                formError.textContent = msg;
+                formError.classList.remove('hidden');
+            }
+
+            // ---------------------------------------------------------
+            // 7. КАБИНЕТ HR (МОДАЛЬНОЕ ОКНО, ФИЛЬТРЫ, СТАТУСЫ, УДАЛЕНИЕ)
+            // ---------------------------------------------------------
+            const hrModal = document.getElementById('hrModal');
+            const openHrBtn = document.getElementById('openHrBtn');
+            const closeHrBtn = document.getElementById('closeHrBtn');
+            const hrModalBackdrop = document.getElementById('hrModalBackdrop');
+            const hrBadgeCount = document.getElementById('hrBadgeCount');
+            const hrFilteredCount = document.getElementById('hrFilteredCount');
+            const hrCandidatesList = document.getElementById('hrCandidatesList');
+            const hrFilterBtns = document.querySelectorAll('.hr-filter-btn');
+
+            const statusColors = {
+                'Новая': 'bg-sky-100 text-sky-800 border-sky-200',
+                'В работе': 'bg-amber-100 text-amber-800 border-amber-200',
+                'Приглашён': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                'Отклонён': 'bg-rose-100 text-rose-800 border-rose-200'
+            };
+
+            function updateHrBadge() {
+                hrBadgeCount.textContent = candidates.length;
+            }
+
+            function openHrModal() {
+                renderHrList();
+                hrModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeHrModal() {
+                hrModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            openHrBtn.addEventListener('click', openHrModal);
+            closeHrBtn.addEventListener('click', closeHrModal);
+            hrModalBackdrop.addEventListener('click', closeHrModal);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !hrModal.classList.contains('hidden')) {
+                    closeHrModal();
+                }
+            });
+
+            // Фильтр по городу
+            hrCityFilterSelect.addEventListener('change', (e) => {
+                currentCityFilter = e.target.value;
+                renderHrList();
+            });
+
+            // Фильтр по транспорту
+            hrFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentTransportFilter = btn.dataset.filter;
+                    hrFilterBtns.forEach(b => {
+                        b.classList.remove('bg-emerald-600', 'text-white');
+                        b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+                    });
+                    btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+                    btn.classList.add('bg-emerald-600', 'text-white');
+                    renderHrList();
+                });
+            });
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function renderHrList() {
+                const filtered = candidates.filter(c => {
+                    const matchTransport = currentTransportFilter === 'Все' || c.transport === currentTransportFilter;
+                    const matchCity = currentCityFilter === 'Все' || c.city === currentCityFilter;
+                    return matchTransport && matchCity;
+                });
+
+                hrFilteredCount.textContent = filtered.length;
+
+                if (filtered.length === 0) {
+                    hrCandidatesList.innerHTML = `
+                        <div class="text-center py-12 text-slate-400">
+                            <p class="text-base font-semibold text-slate-600">Заявок по выбранным фильтрам нет</p>
+                            <p class="text-sm mt-1">Попробуйте сбросить фильтры или отправьте новую анкету на сайте.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                hrCandidatesList.innerHTML = filtered.map(c => {
+                    const badgeClass = statusColors[c.status] || statusColors['Новая'];
+                    return `
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-bold text-slate-900 text-base">${escapeHtml(c.name)}</h4>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(c.transport)}</span>
+                                    <span class="text-xs text-slate-400">${escapeHtml(c.createdAt)}</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+                                    <span>📞 ${escapeHtml(c.phone)}</span>
+                                    <span>📍 ${escapeHtml(c.city)}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 italic">«${escapeHtml(c.comment)}»</p>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                                <select data-id="${c.id}" class="hr-status-select px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 ${badgeClass}">
+                                    <option value="Новая" ${c.status === 'Новая' ? 'selected' : ''}>Новая</option>
+                                    <option value="В работе" ${c.status === 'В работе' ? 'selected' : ''}>В работе</option>
+                                    <option value="Приглашён" ${c.status === 'Приглашён' ? 'selected' : ''}>Приглашён</option>
+                                    <option value="Отклонён" ${c.status === 'Отклонён' ? 'selected' : ''}>Отклонён</option>
+                                </select>
+
+                                <button type="button" data-id="${c.id}" class="hr-delete-btn p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Удалить заявку">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Смена статуса
+                hrCandidatesList.querySelectorAll('.hr-status-select').forEach(select => {
+                    select.addEventListener('change', (e) => {
+                        const id = e.target.dataset.id;
+                        const newStatus = e.target.value;
+                        const target = candidates.find(c => c.id === id);
+                        if (target) {
+                            target.status = newStatus;
+                            saveCandidates();
+                            renderHrList();
+                            showToast(`Статус кандидата обновлён: «${newStatus}»`);
+                        }
+                    });
+                });
+
+                // Удаление заявки
+                hrCandidatesList.querySelectorAll('.hr-delete-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.dataset.id;
+                        candidates = candidates.filter(c => c.id !== id);
+                        saveCandidates();
+                        updateHrBadge();
+                        renderHrList();
+                        showToast('Заявка удалена из базы.');
+                    });
+                });
+            }
+
+            // Инициализация
+            populateCitySelects();
+            renderCityChips();
+            loadCandidates();
+            updateHrBadge();
+        });
+    </script>
+</body>
+</html>
